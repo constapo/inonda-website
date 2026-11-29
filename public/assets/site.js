@@ -7,6 +7,21 @@
     var m = location.pathname.match(/^\/(el|en|ru|uk|he|ro)(\/|$)/);
     return m ? m[1] : (document.documentElement.lang || "en");
   }
+  /* phone: when filled in, it must contain at least 8 digits */
+  var PHONE_MSG = {
+    el: "Ο αριθμός τηλεφώνου πρέπει να έχει τουλάχιστον 8 ψηφία.",
+    en: "The phone number must have at least 8 digits.",
+    ru: "Номер телефона должен содержать не менее 8 цифр.",
+    uk: "Номер телефону має містити щонайменше 8 цифр.",
+    he: "מספר הטלפון חייב להכיל לפחות 8 ספרות.",
+    ro: "Numărul de telefon trebuie să conțină cel puțin 8 cifre."
+  };
+  function checkPhones(form) {
+    Array.prototype.forEach.call(form.querySelectorAll('input[type="tel"]'), function (el) {
+      var bad = el.value.trim() !== "" && el.value.replace(/\D/g, "").length < 8;
+      el.setCustomValidity(bad ? (PHONE_MSG[currentLang()] || PHONE_MSG.en) : "");
+    });
+  }
   function remember(lang) {
     try { localStorage.setItem(STORE, lang); } catch (e) {}
   }
@@ -99,8 +114,10 @@
       trap.setAttribute("aria-hidden", "true");
       trap.style.cssText = "position:absolute;left:-9999px;width:1px;height:1px;opacity:0";
       form.appendChild(trap);
+      form.addEventListener("input", function (e) { if (e.target.type === "tel") e.target.setCustomValidity(""); });
       form.addEventListener("submit", function (ev) {
         ev.preventDefault();
+        checkPhones(form);
         if (!form.checkValidity()) { form.reportValidity(); return; }
         if (status) { status.className = "form-status"; status.textContent = ""; }
         if (submit) { submit.disabled = true; submit.textContent = form.getAttribute("data-sending") || "Sending…"; }
