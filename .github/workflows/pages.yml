@@ -33,6 +33,10 @@ jobs:
               with open(p, 'w', encoding='utf-8') as f:
                   f.write(f'<!doctype html><html><head><meta charset="utf-8"><title>Inonda LTD</title><link rel="canonical" href="{u}"><meta http-equiv="refresh" content="0; url={d}"><script>location.replace("{d}")</script></head><body><a href="{d}">{u}</a></body></html>')
           PY
+      - name: Minify scripts and styles
+        continue-on-error: true
+        run: |
+          npx -y esbuild@0.25.0 public/assets/*.js public/assets/*.css --minify --charset=utf8 --allow-overwrite --outdir=public/assets --log-level=warning
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
