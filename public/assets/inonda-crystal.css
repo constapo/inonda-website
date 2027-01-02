@@ -357,6 +357,14 @@ html[dir=rtl] body[data-inonda-site] .inonda-chat-toggle{inset:auto auto 10px 13
 body[data-inonda-site] :is(.inonda-chat-toggle,.float-stack){transition:opacity .25s!important}body[data-inonda-site].row-busy :is(.inonda-chat-toggle,.float-stack){opacity:0!important;pointer-events:none!important}}
 /* phones: the film comes first, right under the menu */
 @media(max-width:760px){html body[data-inonda-site].has-film .inonda-film{aspect-ratio:3/2}html body[data-inonda-site].has-film .inonda-film::after{background:linear-gradient(180deg,transparent 62%,var(--night))!important}}
+
+/* footer film: real jobs, before and after */
+body[data-inonda-site] footer .inonda-works{box-sizing:border-box;width:100%;max-width:1104px;margin:0 auto clamp(40px,5vw,72px)!important;padding:0 28px!important}
+body[data-inonda-site] footer .inonda-works p{margin:0 0 18px!important;padding:0!important;max-width:none!important;color:#fff!important;font:300 clamp(28px,3.2vw,42px)/1.15 var(--display)!important;text-align:start}
+body[data-inonda-site] footer .inonda-works div{position:relative;aspect-ratio:1048/448;border-radius:18px;overflow:hidden;background:#0a1626}
+body[data-inonda-site] footer .inonda-works :is(img,canvas){position:absolute;inset:0;display:block;width:100%!important;height:100%!important;max-width:none!important;margin:0!important}
+body[data-inonda-site] footer .inonda-works canvas[hidden]{display:none}
+@media(max-width:760px){body[data-inonda-site] footer .inonda-works{max-width:520px;padding:0 18px!important}body[data-inonda-site] footer .inonda-works div{aspect-ratio:600/934}}
 /* ---- tablets ---- */
 @media(min-width:1201px){body[data-inonda-site=org] .living-stage{inset-inline:28% 8%!important}}
 @media(min-width:761px) and (max-width:1200px){body[data-inonda-site=org] .living-hero-layout{align-items:center!important}body[data-inonda-site=org] .living-hero-copy{width:42%}body[data-inonda-site=org] .living-selector{width:212px!important;margin:0!important}body[data-inonda-site=org] .living-stage{inset:0!important;inset-inline:26% 14%!important}}
